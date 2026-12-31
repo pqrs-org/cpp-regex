@@ -21,7 +21,8 @@ public:
   regex(const std::string& s,
         std::regex_constants::syntax_option_type flags = default_flags)
       : string_(s),
-        regex_(s, flags),
+        regex_(s,
+               flags),
         flags_(flags) {
   }
 
@@ -53,7 +54,8 @@ inline void to_json(nlohmann::json& json, const regex& value) {
 }
 
 inline void from_json(const nlohmann::json& json, regex& value) {
-  pqrs::json::requires_string(json, "json");
+  pqrs::json::requires_string(json,
+                              "json");
 
   auto s = json.get<std::string>();
 
@@ -71,8 +73,10 @@ struct hash<pqrs::regex> final {
   std::size_t operator()(const pqrs::regex& value) const {
     std::size_t h = 0;
 
-    pqrs::hash::combine(h, value.get_string());
-    pqrs::hash::combine(h, value.get_flags());
+    pqrs::hash::combine(h,
+                        value.get_string());
+    pqrs::hash::combine(h,
+                        value.get_flags());
 
     return h;
   }
